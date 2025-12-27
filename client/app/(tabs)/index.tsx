@@ -135,8 +135,17 @@ const emptyContact: ConsultantDraft = {
 export default function PlanScreen() {
   const colorScheme = useColorScheme();
   const accent = Colors[colorScheme ?? 'light'].tint;
-  const { user, logout, legalContacts, therapyContacts, addContact, updateContact } =
-    useAppContext();
+  const {
+    user,
+    logout,
+    legalContacts,
+    therapyContacts,
+    addContact,
+    updateContact,
+    countryLabel,
+    regulations,
+    processGuide,
+  } = useAppContext();
   const [expandedContact, setExpandedContact] = useState<string | null>(null);
   const [activeForm, setActiveForm] = useState<'legal' | 'therapy' | null>(null);
   const [formMode, setFormMode] = useState<'add' | 'edit'>('add');
@@ -251,6 +260,7 @@ export default function PlanScreen() {
         </View>
         <ThemedText type="title">Divorce Navigator</ThemedText>
         <ThemedText style={styles.caption}>DVR-2041 • Santa Clara County Superior Court</ThemedText>
+        <ThemedText style={styles.caption}>Local guidance · {countryLabel}</ThemedText>
 
         <View style={styles.progressTrack}>
           <View style={[styles.progressFill, { width: `${progressPercent}%`, backgroundColor: accent }]} />
@@ -349,6 +359,32 @@ export default function PlanScreen() {
             <View style={styles.timelineContent}>
               <ThemedText type="defaultSemiBold">{item.title}</ThemedText>
               <ThemedText style={styles.caption}>{item.detail}</ThemedText>
+            </View>
+          </View>
+        ))}
+      </ThemedView>
+
+      <ThemedView style={styles.card}>
+        <ThemedText type="subtitle">Regulations in {countryLabel}</ThemedText>
+        {regulations.map((rule) => (
+          <View key={rule.title} style={styles.regulationRow}>
+            <ThemedText type="defaultSemiBold">{rule.title}</ThemedText>
+            <ThemedText style={styles.caption}>{rule.summary}</ThemedText>
+            <ThemedText style={styles.regulationReference}>{rule.reference}</ThemedText>
+          </View>
+        ))}
+      </ThemedView>
+
+      <ThemedView style={styles.card}>
+        <ThemedText type="subtitle">Process guide</ThemedText>
+        {processGuide.map((milestone) => (
+          <View key={milestone.title} style={styles.processRow}>
+            <View style={styles.processMeta}>
+              <ThemedText type="defaultSemiBold">{milestone.title}</ThemedText>
+              <ThemedText style={styles.caption}>{milestone.detail}</ThemedText>
+            </View>
+            <View style={styles.processBadge}>
+              <ThemedText style={styles.processBadgeText}>{milestone.timeframe}</ThemedText>
             </View>
           </View>
         ))}
@@ -840,5 +876,37 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: 32,
+  },
+  regulationRow: {
+    paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(0,0,0,0.08)',
+    gap: 6,
+  },
+  regulationReference: {
+    fontSize: 13,
+    fontWeight: '600',
+    opacity: 0.7,
+  },
+  processRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+  },
+  processMeta: {
+    flex: 1,
+    gap: 4,
+  },
+  processBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+  },
+  processBadgeText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#2563EB',
   },
 });

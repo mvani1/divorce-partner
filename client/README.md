@@ -41,6 +41,7 @@ When you need a standalone build outside of Expo Go you can:
 ## Project layout
 
 - `app/(tabs)/index.tsx` – Plan tab with progress tracking, action items, and support contacts.
+- `app/(tabs)/questions.tsx` – Dedicated “Questions” tab with the AI copilot chat.
 - `app/(tabs)/explore.tsx` – Resources tab packed with legal + financial guidance and live update tips.
 - `app/login.tsx` – Role-based login with access codes.
 - `app/modal.tsx` – Support Hub modal that documents how to share live views safely.
@@ -56,6 +57,19 @@ When you need a standalone build outside of Expo Go you can:
 | `npm run android` | Starts the Android emulator if you have one configured. |
 | `npm run reset-project` | Resets the `app` directory back to a blank template. |
 | `npm run lint` | Runs Expo’s ESLint config across the project. |
+
+## Country-aware guidance
+
+- The app reads your device region via `expo-localization` and, if you grant permission, refines to your nearest state/province using `expo-location`.
+- Update or extend the `COUNTRY_DATA` map in `context/app-context.tsx` (and its `states` overrides) to support new countries or more granular jurisdictions.
+- Every dataset can include explainer links so admins always see rules that match their jurisdiction.
+
+## AI copilot
+
+- The Questions tab ships with an “Ask Divorce Navigator Copilot” card powered by OpenAI’s Chat Completions API.
+- Provide your API key via `EXPO_PUBLIC_OPENAI_API_KEY` (e.g., `EXPO_PUBLIC_OPENAI_API_KEY=sk-... npm start` or add it to an `.env` consumed by Expo).
+- Optional: set `EXPO_PUBLIC_SUPPORT_PHONE` and/or `EXPO_PUBLIC_SUPPORT_EMAIL` so the chatbot can route unhappy users to a live agent automatically.
+- The assistant tailors responses using the detected jurisdiction’s regulation summary; no key means the card shows a helpful warning instead.
 
 ## Customizing the experience
 
