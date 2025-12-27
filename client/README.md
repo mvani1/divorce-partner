@@ -42,6 +42,7 @@ When you need a standalone build outside of Expo Go you can:
 
 - `app/(tabs)/index.tsx` – Plan tab with progress tracking, action items, and support contacts.
 - `app/(tabs)/explore.tsx` – Resources tab packed with legal + financial guidance and live update tips.
+- `app/login.tsx` – Role-based login with access codes.
 - `app/modal.tsx` – Support Hub modal that documents how to share live views safely.
 - `components/*` – Theme-aware building blocks that automatically respect light/dark mode.
 - `app.json` – Expo configuration (name, slug, icons, deep-link scheme, etc.).
